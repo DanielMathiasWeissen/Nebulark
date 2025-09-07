@@ -2,8 +2,11 @@ Binaries
 DerivedDataCache
 Intermediate
 Saved
+Plugins
 .vscode
+.idea
 .vs
+.vsconfig
 *.VC.db
 *.opensdf
 *.opendb
