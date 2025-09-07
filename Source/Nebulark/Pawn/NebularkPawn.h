@@ -19,6 +19,5 @@ protected:
 	QREPLICATE(bool, bCanTakeDamage)
 
 	virtual void DeterministicTick(const FDeterministicTickInfo& tick) override;
-//
 	
 };
