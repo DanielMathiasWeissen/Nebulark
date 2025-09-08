@@ -3,9 +3,9 @@
 #include "CoriumInput.h"
 #include "corium_math/Vector2.h"
 #include "Common-cpp/inc/Common.h"
-#include "QuantumInput.generated.h"
+#include "NebularkInput.generated.h"
 
-struct NEBULARK_API FQuantumInput {
+struct NEBULARK_API FNebularkInput {
     static const uint8_t LEFT = 1 << 0;
     static const uint8_t RIGHT = 1 << 1;
     static const uint8_t FORWARD = 1 << 2;
@@ -18,8 +18,8 @@ public:
     uint8_t _angle{0};
     uint8_t _magnitude{0};
 
-    FQuantumInput();
-    FQuantumInput(const ExitGames::Common::JArray<nByte>* data);
+    FNebularkInput();
+    FNebularkInput(const ExitGames::Common::JArray<nByte>* data);
     
     void SetDataLeft(bool value);
     void SetDataRight(bool value);
@@ -39,23 +39,34 @@ public:
     
     void SetHorizontal(float value);
     void SetVertical(float value);
-    
+    FCVector2 Direction() const;
+
     void Serialize(ExitGames::Common::JArray<nByte>& data) const;
 };
 
 UCLASS()
-class NEBULARK_API AQuantumInput : public ACoriumInput
+class NEBULARK_API ANebularkInput : public ACoriumInput
 {
 	GENERATED_BODY()
 
+    virtual void BeginPlay() override;
+
 protected:
     TWeakObjectPtr<class ANebularkPawn> LocalPlayer;
-    FQuantumInput input;
+    FNebularkInput input;
     
-	void MoveHorizontal(float value);
-	void MoveVertical(float value);
+	void MoveHorizontal(const FInputActionInstance& InputAction);
+	void MoveVertical(const FInputActionInstance& InputAction);
 
     virtual void PollInput(ExitGames::Common::JArray<nByte>& inputData) override;
+
+    virtual void SetupPlayerInputComponent();
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TObjectPtr<UInputAction> IA_MoveVertical{nullptr};
+    
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TObjectPtr<UInputAction> IA_MoveHorizontal{nullptr};
 
 public:
     void SetLocalPlayer(class ANebularkPawn *InLocal);

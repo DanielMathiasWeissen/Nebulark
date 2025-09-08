@@ -8,7 +8,7 @@ public class Nebulark : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "PhotonQuantum" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "PhotonQuantum", "Json", "JsonUtilities"  });
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
 
