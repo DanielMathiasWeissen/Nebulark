@@ -7,6 +7,7 @@
 #include "Camera/CameraComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Nebulark/Helpers/NebularkDebug.h"
+#include "Nebulark/Helpers/NebularkPhysics.h"
 #include "Nebulark/Input/NebularkInput.h"
 
 ANebularkPawn::ANebularkPawn()
@@ -65,11 +66,13 @@ void ANebularkPawn::DeterministicTick(const FDeterministicTickInfo& tick)
 	auto& physics = Physics3D();
 
 	NebularkDebug::Line(GetWorld(), Transform->QState->Value.position, Transform->QState->Value.position + Transform->QState->Value.Forward()*corium::MathConsts::_10, FColor::Green, false);
-	auto& allHits = physics.LinecastAll(Transform->QState->Value.position, Transform->QState->Value.position + Transform->QState->Value.Forward()*corium::MathConsts::_10);
-	int hitCount = allHits.GetCount();
-	if(hitCount > 0)
+
+	corium::QueryHit3D OutHit;
+	
+	if(NebularkPhysics::LineTrace(physics, Transform->QState->Value.position, Transform->QState->Value.Forward(), corium::MathConsts::_10, Capsule, OutHit))
 	{
-		UE_LOG(LogTemp, Warning, TEXT("YEEEEEAAAAA"));
+		FCVector3 hit = FCVector3{OutHit.GetPoint().x, OutHit.GetPoint().y, OutHit.GetPoint().z};
+		NebularkDebug::Sphere(GetWorld(), hit, corium::MathConsts::_2, FColor::Red, false);
 	}
 
 	auto tickInput = tick.InputSet->Inputs[QState->Player];
